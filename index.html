@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Otwieram kurs…</title>
+<style>body{font:17px/1.45 system-ui,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f7f5f0;color:#1f2937;text-align:center;padding:20px}
+.b{max-width:460px}.s{width:34px;height:34px;margin:0 auto 14px;border:3px solid #1f293733;border-top-color:#7a1f2e;border-radius:50%;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+small{display:block;margin-top:14px;opacity:.7}code{word-break:break-all;font-size:13px}</style></head>
+<body><div class="b"><div class="s"></div><b>Otwieram kurs w przeglądarce…</b>
+<small id="i">Jeśli po kilku sekundach nic się nie dzieje, skopiuj ten adres do przeglądarki (Chrome / Safari):<br><code id="u"></code></small></div>
+<script>
+/* Kod QR prowadzi tutaj: …/?IDENTYFIKATOR_KURSU#zadanie. Strona od razu przechodzi do kursu w przeglądarce,
+   bez otwierania aplikacji Claude (aplikacja przechwytuje tylko linki klikane, nie przekierowania). */
+(function(){var id=(location.search||"").replace(/^\?/,"").split("&")[0];
+ if(!/^[A-Za-z0-9]{10,40}$/.test(id)){document.querySelector("b").textContent="Nieprawidłowy kod QR";document.querySelector(".s").remove();return}
+ var u="https://claude.ai/artifact/"+id+"?step=qr"+(location.hash||"");document.getElementById("u").textContent=u;location.replace(u)})();
+</script></body></html>
