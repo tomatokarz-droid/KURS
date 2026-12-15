@@ -11,5 +11,8 @@ small{display:block;margin-top:14px;opacity:.7}code{word-break:break-all;font-si
    bez otwierania aplikacji Claude (aplikacja przechwytuje tylko linki klikane, nie przekierowania). */
 (function(){var id=(location.search||"").replace(/^\?/,"").split("&")[0];
  if(!/^[A-Za-z0-9]{10,40}$/.test(id)){document.querySelector("b").textContent="Nieprawidłowy kod QR";document.querySelector(".s").remove();return}
- var u="https://claude.ai/artifact/"+id+"?step=qr"+(location.hash||"");document.getElementById("u").textContent=u;location.replace(u)})();
+ /* 15.12.2026: claude.ai przekazuje do kursu tylko hash z liter, cyfr i myślników – znaki . _ ~ ! ze starszych kodów kodujemy (kursy je odkodowują) */
+ var K="Gm5QmdWoZgUr1GHqfbiPGn 8YAw3gFEphSWhbZ1EhDaUM V6vA3x66nig157qfwFCQJG TRFHTgwPxebKSJkHeb6GXB UuaSPnNhjhZ2pbmVsPGMYn XJFm3J5NJoxDrmofGrtBeL 771H19iGiJwe34Tn7EgTGw LTkMhtGjKxQ1CYitbHB7EJ WsEeqnoKWCktfBWRyDBPLN 5kdd2c3yvUMr4CSft961hc BSjWDxvavU1RBuR1WNevur TSKQWKECueQj1r424UH53T Dy7qxYdAr7jocKTtap8wr7 8TM8YNKC1du1Au4CJksvZx".split(" ");
+ var h=location.hash||"";if(K.indexOf(id)>=0)h=h.replace(/[._~!]/g,function(c){return"--"+{".":"p","_":"u","~":"t","!":"w"}[c]});
+ var u="https://claude.ai/artifact/"+id+"?step=qr"+h;document.getElementById("u").textContent=u;location.replace(u)})();
 </script></body></html>
